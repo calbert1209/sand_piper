@@ -120,7 +120,6 @@ class EditColorViewModel:
     def connect(self, macroPad: MacroPad, eventBus: EventBus):
         self._pixels = macroPad.pixels
         macroPad.pixels.auto_write = False
-        macroPad.pixels.brightness = 0.2
         macroPad.display.root_group = self._view.group
         self.__updateView()
         self.__updatePixels()

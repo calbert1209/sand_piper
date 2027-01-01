@@ -115,7 +115,6 @@ class EditSettingsViewModel:
 
     def connect(self, macroPad: MacroPad, eventBus: EventBus):
         macroPad.pixels.auto_write = False
-        macroPad.pixels.brightness = 0.2
         macroPad.display.root_group = self._view.group
         self._pixels = macroPad.pixels
         self.__updateView()

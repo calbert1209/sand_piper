@@ -201,7 +201,6 @@ class KeyGridViewModel:
         self._encPressStartMs = None
         macroPad.display.auto_refresh = False
         macroPad.pixels.auto_write = False
-        macroPad.pixels.brightness = 0.2
         macroPad.display.root_group = self._view.group
         self.__refreshPage()
         eventBus.setOnKeyDown(self.__onKeyDown)

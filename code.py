@@ -16,9 +16,12 @@ from sand_piper.Pages.KeyGrid.Display import KeyGridDisplay
 from sand_piper.Pages.KeyGrid.ViewModel import KeyGridViewModel
 from sand_piper.Storage import loadPagesFromNvm, savePagesToNvm
 
+LED_BRIGHTNESS = 0.2
+
 macroPad = MacroPad()
 macroPad.display.auto_refresh = False
 macroPad.pixels.auto_write = False
+macroPad.pixels.brightness = LED_BRIGHTNESS
 
 pages = loadPagesFromNvm()
 
@@ -83,6 +86,18 @@ def onSaveAndExitSettings():
         microcontroller.reset()
     except Exception as err:
         print("Reset failed:", err)
+
+
+def onMovePage(newIndex: int):
+    global activePageIndex
+    if len(pages) <= 1:
+        return
+    targetIndex = newIndex % len(pages)
+    if targetIndex == activePageIndex:
+        return
+    page = pages.pop(activePageIndex)
+    pages.insert(targetIndex, page)
+    activePageIndex = targetIndex
 
 
 def onCompletePageMenu(action):
@@ -191,6 +206,9 @@ def getPagePerRoute(route: str):
             page=pages[activePageIndex],
             canDelete=len(pages) > 1,
             onComplete=onCompletePageMenu,
+            pageIndex=activePageIndex,
+            pageCount=len(pages),
+            onMovePage=onMovePage,
         )
     if route == "edit_page_title":
         display = EditLabelDisplay(macroPad=macroPad)
